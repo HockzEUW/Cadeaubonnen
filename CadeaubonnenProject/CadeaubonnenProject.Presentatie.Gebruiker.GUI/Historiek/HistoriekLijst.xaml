@@ -1,0 +1,96 @@
+﻿<Window x:Class="CadeaubonnenProject.Presentatie.Gebruiker.GUI.Historiek.HistoriekLijst"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CadeaubonnenProject.Presentatie.Gebruiker.GUI.Historiek"
+        mc:Ignorable="d"
+        Title="Kiosk" Height="500" Width="800" WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.Resources>
+            <Style TargetType="DockPanel">
+                <Setter Property="Margin" Value="5"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+            </Style>
+            <Style TargetType="Button">
+                <Setter Property="Padding" Value="10"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="Height" Value="40"/>
+                <Setter Property="Width" Value="300"/>
+            </Style>
+            <Style TargetType="TextBox">
+                <Setter Property="Height" Value="40"/>
+                <Setter Property="FontSize" Value="16"/>
+                <Setter Property="Padding" Value="5"/>
+                <Setter Property="Width" Value="300"/>
+            </Style>
+        </Grid.Resources>
+
+        <!-- Titel -->
+        <StackPanel Grid.ColumnSpan="2" Grid.Row="0" HorizontalAlignment="Center">
+            <TextBlock FontSize="24" FontWeight="Bold" TextAlignment="Center">Bekijk uw historiek.</TextBlock>
+            <TextBlock FontSize="16" Foreground="Gray" TextAlignment="Center" Margin="0,5,0,20">Spreek ons aan voor hulp.</TextBlock>
+        </StackPanel>
+
+        <!-- Linkerkant: Cadeaubonnenlijst -->
+        <Grid Grid.Column="0" Grid.Row="1" Margin="10,0,10,10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock FontSize="18" FontWeight="Bold" Margin="0,0,0,10" Text="Lijst van cadeaubonnen"/>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <ListView x:Name="CadeaubonnenListView" SelectionMode="Single" SelectionChanged="CadeaubonnenListView_SelectionChanged">
+                    <ListView.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="Meer info" Click="MeerInfoMenuItem_Click"/>
+                        </ContextMenu>
+                    </ListView.ContextMenu>
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Saldo" Width="Auto" DisplayMemberBinding="{Binding Saldo, StringFormat={}{0:N2} euro}"/>
+                            <GridViewColumn Header="Thema" Width="Auto" DisplayMemberBinding="{Binding Thema}"/>
+                            <GridViewColumn Header="Vervaldatum" Width="Auto" DisplayMemberBinding="{Binding Vervaldatum, StringFormat={}{0:dd/MM/yyyy}}"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Rechterkant: Transacties -->
+        <Grid Grid.Column="1" Grid.Row="1" Margin="10,0,10,10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock FontSize="18" FontWeight="Bold" Margin="0,0,0,10" Text="Transacties"/>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <ListView x:Name="TransactiesListView" SelectionMode="Single">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Datum" Width="Auto" DisplayMemberBinding="{Binding TransactieDatum,  StringFormat={}{0:dd/MM/yyyy}}"/>
+                            <GridViewColumn Header="Bedrag" Width="Auto" DisplayMemberBinding="{Binding GespendeerdeWaarde, StringFormat={}{0:N2} euro}"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Onderkant: Knoppen -->
+        <StackPanel Grid.ColumnSpan="2" Grid.Row="2" Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,20,0,10">
+            <Button Content="Ga terug" Width="200" Margin="0,5" Click="GaTerugButton_Click"/>
+            <Button Content="Uitloggen" Width="200" Margin="0,5" Click="UitloggenButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

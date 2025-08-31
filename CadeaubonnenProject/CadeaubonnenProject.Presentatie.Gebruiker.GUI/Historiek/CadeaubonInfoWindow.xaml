@@ -1,0 +1,29 @@
+<Window x:Class="CadeaubonnenProject.Presentatie.Gebruiker.GUI.Historiek.CadeaubonInfoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Info" Height="200" Width="400" WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="AankoopdatumText" Grid.Row="0" Margin="0,0,0,5" />
+        <TextBlock x:Name="ThemaText" Grid.Row="1" Margin="0,0,0,5"/>
+        <TextBlock x:Name="AankoopwaardeText" Grid.Row="2" Margin="0,0,0,5"/>
+        <TextBlock x:Name="VervaldatumText" Grid.Row="3" Margin="0,0,0,5"/>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" VerticalAlignment="Center">
+
+            <TextBlock Text="Code: " VerticalAlignment="Center"/>
+            <TextBox x:Name="UniekeCodeTextBox" IsReadOnly="True" BorderThickness="0" Background="Transparent" VerticalAlignment="Center" />
+            <Button Content="Kopieer" Margin="10,0,0,0" Click="CopyButton_Click"/>
+
+        </StackPanel>
+
+        <Button Content="OK" Grid.Row="4" HorizontalAlignment="Center" Width="76" Margin="0,30,0,-20" Click="OkButton_Click"/>
+    </Grid>
+</Window>
